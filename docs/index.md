@@ -33,7 +33,7 @@ title: EEG Research Review
 
 #### 1.1.1 时间线总览
 
-> 共收录 **79** 条记录（截至2026年）
+> 共收录 **80** 条记录（截至2026年）
 
 | 年份 | 方法数量 |
 |:---:|:---:|
@@ -43,7 +43,7 @@ title: EEG Research Review
 | 2023 | 6 |
 | 2024 | 14 |
 | 2025 | 26 |
-| 2026 | 20 |
+| 2026 | 21 |
 
 #### 1.1.2 方法详情
 
@@ -128,6 +128,8 @@ title: EEG Research Review
 | 77 | gated-MDS-rarWGAN | 2026 | 单通道眼电去噪：WGAN联合重构损失、多尺度卷积和时频双域特征提取；复用判别器分数作门控，仅对判为污染的片段去噪，其他片段保留原样 | [EOG Artifact Removal from EEG Using a Gated WGAN with Multi-Scale and Multi-Domain Feature Extraction](https://www.mdpi.com/2076-3425/16/10/1124) | Brain Sciences | 未确认 | Northwestern Polytechnical University（西北工业大学） | 2026-10-17发表；EEGdenoiseNet上RRMSE_t=0.189、RRMSE_f=0.183、CC=0.955；BCI Competition IV 2a上结合EEGNet验证运动想象分类，真实数据重构参考来自ICA而非真实干净EEG；离线方法；DOI: 10.3390/brainsci16101124 |
 | 78 | DenoFlow | 2026 | 用直线流匹配学习从含伪迹SSVEP到参考信号的速度场，从含噪观测出发积分重建，并用分类监督保留刺激相关信息 | [DenoFlow: Flow matching for SSVEP denoising under recorded physiological artifacts](https://doi.org/10.1016/j.knosys.2026.117288) | Knowledge-Based Systems | [代码](https://github.com/wzwvv/DenoFlow) | Huazhong University of Science and Technology | 将EEGdenoiseNet中实录的EMG/EOG按指定信噪比叠加到SSVEP试次构造配对样本；在Nakanishi2015和SSVEP Benchmark上同时评估重建与解码。2026年接收，编入2027年1月第355卷，文章号117288；[预印本](https://arxiv.org/abs/2610.08817) |
 | 79 | AREMamba | 2026 | 面向统一EEG去噪与情感计算的伪迹鲁棒Emotion Mamba框架；当前仅依据题名与书目信息概括研究方向 | [AREMamba: Artifact-Robust Emotion Mamba for Unified EEG Denoising and Affective Computing](https://doi.org/10.1145/3767308.3836370) | ACM Multimedia 2026 | [同名仓库](https://github.com/PaperCode-ARE/AREMamba)（仅README，未见实现代码） | Beijing University of Technology + Anhui University | Wenjia Dong、Zhijian Gong、Xueyuan Xu、Fulin Wei、Li Zhuo；pp. 1644–1653。完整摘要/全文尚未核实，具体结构、数据集与实验结果待补充；亦见“去噪结合下游任务”板块 |
+
+| 80 | E4D | 2026 | 基于条件流匹配的EEG去噪框架：以最优传输构造确定性的直线推理轨迹，减少扩散模型采样步数；CNN–Mamba混合骨干联合提取局部动态与长程时序依赖 | [Bridging Fidelity and Latency: Conditional Flow Matching with CNN-Mamba Hybrid Architecture for EEG Denoising](https://doi.org/10.1109/JBHI.2026.3758301) | IEEE JBHI（Early Access） | 未确认 | Harbin Institute of Technology + The Second Affiliated Hospital of Harbin Medical University | E4D（Effective and Efficient EEG Denoising）；作者在5个公开基准上比较去噪与重建保真度，主张在保持高重建质量的同时降低推理开销，面向实时EEG去噪。2026-11-27在线发表。 |
 
 ---
 
