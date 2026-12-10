@@ -33,7 +33,7 @@ title: EEG Research Review
 
 #### 1.1.1 时间线总览
 
-> 共收录 **80** 条记录（截至2026年）
+> 共收录 **82** 条记录（截至2026年）
 
 | 年份 | 方法数量 |
 |:---:|:---:|
@@ -43,7 +43,7 @@ title: EEG Research Review
 | 2023 | 6 |
 | 2024 | 14 |
 | 2025 | 26 |
-| 2026 | 21 |
+| 2026 | 23 |
 
 #### 1.1.2 方法详情
 
@@ -116,7 +116,7 @@ title: EEG Research Review
 | 65 | BG-MSCA | 2026 | BiGRU提取时序特征，多尺度交叉注意力（MSCA）模块通过多尺度门控卷积捕获层次化局部特征、多头注意力建模长程全局依赖，经交叉注意力融合跨尺度信息... | [BG-MSCA: Bidirectional GRU with Multi-Scale Cross Attention for EEG signal denoising](https://www.sciencedirect.com/science/article/pii/S1746809426008815) | BSPC | - | - | - |
 | 66 | DAR | 2026 | 监督式一维卷积自编码器，使用成对的伪迹污染与MR校正EEG片段进行训练，同时抑制同步EEG-fMRI中的梯度伪迹和心冲击伪迹（BCG），并通过留一受试者验证跨被试泛化... | [Supervised autoencoder for gradient and BCG artifact removal in EEG during simultaneous EEG-fMRI](https://www.sciencedirect.com/science/article/pii/S0730725X26001232) | Magnetic Resonance Imaging | - | Bangladesh University of Engineering and Technology + University of Illinois Chicago + Qatar University | 使用Carbon Wire Loop公开数据集；保留枕区8–12 Hz alpha活动，并结合显著性分析解释模型关注模式 |
 | 67 | FARU-Net | 2026 | 频率感知残差U-Net，在潜在空间通过频率感知瓶颈模块（FBM）进行频谱重校准，并在跳跃连接中加入注意力门控，同时以时域和频域损失约束波形与频谱一致性... | [Dual-Domain Symmetry: A Frequency-Aware Residual U-Net for High-Fidelity EEG Artifact Removal](https://www.mdpi.com/2073-8994/18/6/988) | Symmetry | - | Chengdu University of Technology | 在EEGdenoiseNet上处理单通道EOG/EMG混合伪迹，并在PhysioNet运动想象数据上评估跨数据集频谱保持与下游分类 |
-| 68 | Ultra-Compact DSConv U-Net | 2026 | 固定网络结构、损失、数据划分和训练流程，仅扫描深度可分离卷积U-Net的通道宽度，以隔离模型容量影响；发现重构性能在约3K–6.5K参数后趋于饱和，并检验重构指标与下游BCI效用之间的偏差... | [How Much Capacity Does EEG Denoising Need? Ultra-Compact Networks reveal Benchmark Saturation and Metric-Utility Gap](https://arxiv.org/abs/2606.08594) | Arxiv | - | Indian Institute of Technology Mandi | 容量控制与评测研究，并非单纯追求SOTA；CSP+LDA下去噪反而降低运动想象分类性能，代码声明将在正式发表后公开 |
+| 68 | Ultra-Compact DSConv U-Net | 2026 | 在统一训练设置下扫描深度可分离卷积去噪器的宽度（1.05–40.26K参数），比较半合成重建收益与下游任务表现 | [Capacity-controlled EEG denoising: diminishing reconstruction returns on semi-synthetic benchmarks and task-dependent downstream utility](https://doi.org/10.1088/1741-2552/aec595) | Journal of Neural Engineering | 未确认 | Indian Institute of Technology Mandi | Jasmeet Singh Bindra、Siddharth Panwar；2026-12-04在线发表。重建收益因指标和数据集而异；BCI IV-2a中CSP+LDA准确率下降（通过FDR、未通过Holm校正），IV-2b跨会话效应接近零，Sleep-EDF睡眠分期平衡准确率下降。保留[早期预印本](https://arxiv.org/abs/2606.08594)。 |
 | 69 | ET-informed DL | 2026 | 利用同步眼动追踪（ET）信息训练记录内深度学习模型，预测EEG中可由眼动解释的成分；同时结合真实头模型模拟眼动伪迹，以区分眼动相关神经活动、非神经伪迹和其他脑活动... | [Isolating Eye-Movement Artifacts from EEG Signals](https://www.worldscientific.com/doi/abs/10.1142/S0129065726500437) | International Journal of Neural Systems | - | University of South Carolina + University of Southern California | 提供眼动信息辅助的去混杂与评测框架，可用于评估ICA等伪迹隔离方法的敏感度和特异度 |
 | 70 | Multi-head Noise Regression | 2026 | 两头单通道噪声回归器，从2 s EEG片段同时估计EOG与EMG噪声信号比（NSR, dB）；最佳模型为膨胀TCN，用连续伪迹强度作为控制信号，触发选择性小波去眨眼伪迹而非对所有片段统一去噪... | [Multi-head noise regression for single-channel EEG: estimating ocular and muscle contamination to guide artifact removal](https://iopscience.iop.org/article/10.1088/1741-2552/ae541d) | Journal of Neural Engineering | [是](https://github.com/usmanqamarshaikh/EEG-Multi-Head-Noise-Regression) | Auckland University of Technology + New Zealand College of Chiropractic + Aalborg University | 在EEGdenoiseNet合成EOG/EMG污染上训练，并在独立眨眼数据、P3 ERP数据和55名受试者RSVP P300 speller数据上验证；选择性去噪可减少过度清洗并改善AUC |
 | 71 | ZUNA1.1 | 2026 | 380M参数扩散自编码EEG基础模型，用于灵活的EEG信号重建；支持最长30 s变长序列、任意通道数量与头皮位置、任意时间片段或整通道重建，并面向去噪和超分辨率任务... | [ZUNA1.1: A more flexible EEG foundation model for Denoising and Super-resolution](https://arxiv.org/abs/2607.27308) | Arxiv | [是](https://huggingface.co/Zyphra/ZUNA1.1) | Zyphra | 开源模型声明为Apache-2.0；相较ZUNA1更强调通道/时间布局灵活性，并报告优于MNE中常用的球面样条插值等标准重建方法 |
@@ -130,6 +130,8 @@ title: EEG Research Review
 | 79 | AREMamba | 2026 | 面向统一EEG去噪与情感计算的伪迹鲁棒Emotion Mamba框架；当前仅依据题名与书目信息概括研究方向 | [AREMamba: Artifact-Robust Emotion Mamba for Unified EEG Denoising and Affective Computing](https://doi.org/10.1145/3767308.3836370) | ACM Multimedia 2026 | [同名仓库](https://github.com/PaperCode-ARE/AREMamba)（仅README，未见实现代码） | Beijing University of Technology + Anhui University | Wenjia Dong、Zhijian Gong、Xueyuan Xu、Fulin Wei、Li Zhuo；pp. 1644–1653。完整摘要/全文尚未核实，具体结构、数据集与实验结果待补充；亦见“去噪结合下游任务”板块 |
 
 | 80 | E4D | 2026 | 基于条件流匹配的EEG去噪框架：以最优传输构造确定性的直线推理轨迹，减少扩散模型采样步数；CNN–Mamba混合骨干联合提取局部动态与长程时序依赖 | [Bridging Fidelity and Latency: Conditional Flow Matching with CNN-Mamba Hybrid Architecture for EEG Denoising](https://doi.org/10.1109/JBHI.2026.3758301) | IEEE JBHI（Early Access） | 未确认 | Harbin Institute of Technology + The Second Affiliated Hospital of Harbin Medical University | E4D（Effective and Efficient EEG Denoising）；作者在5个公开基准上比较去噪与重建保真度，主张在保持高重建质量的同时降低推理开销，面向实时EEG去噪。2026-11-27在线发表。 |
+| 81 | 回归–生成网络 | 2026 | 以回归–生成网络识别并去除EEG伪迹（据题名与书目信息） | [Regression-generation network for electroencephalography artifact identification and removal](https://doi.org/10.1016/j.bspc.2026.111881) | Biomedical Signal Processing and Control | 未确认 | Guangxi Normal University | Junxiu Liu 等；2026年在线，编入2027年4月第132卷，文章号111881。摘要未核实，暂不记录网络细节、数据集或结果。 |
+| 82 | TaskEEGDiT | 2026 | 用任务频谱原型和含噪EEG共同约束反向扩散；以TimeMixer预测噪声，并通过时序内容与功率谱损失保留任务相关振荡、去除单通道EMG伪迹 | [Task-aware conditional diffusion model for EMG artifact removal in single-channel EEG](https://doi.org/10.1088/1741-2552/aec6dc) | Journal of Neural Engineering | 未确认 | Tianjin University + Nanchang Police Dog Base + Jiangxi Provincial Key Laboratory of Police Dog Breeding and Behavioral Science | Wen-Qiang Li 等；2026-12-04在线发表。在运动想象与睡眠EEG上报告重建SNR分别为13.84和15.78 dB；10步DDIM处理2秒片段约346 ms。这里的结果是信号重建评估，并非解码或分期准确率提升。 |
 
 ---
 
@@ -175,7 +177,7 @@ title: EEG Research Review
 
 ### 1.4 EEG去噪结合下游任务的研究 (EEG Denoising with Downstream Tasks)
 
-> 共收录 **16** 条记录
+> 共收录 **18** 条记录
 
 | 序号 | 名称 | 发表时间 | 主要思路 | 文章名称 | 发表期刊 | 开源 | 作者单位 | 备注 |
 |:---:|:---:|:---:|:---|:---|:---:|:---:|:---|:---|
@@ -195,6 +197,8 @@ title: EEG Research Review
 | 14 | DenoFlow | 2026 | 在流匹配去噪中加入SSVEP类别监督，让重建后的信号保留可解码的刺激信息，而非只优化波形误差 | [DenoFlow: Flow matching for SSVEP denoising under recorded physiological artifacts](https://doi.org/10.1016/j.knosys.2026.117288) | Knowledge-Based Systems | [代码](https://github.com/wzwvv/DenoFlow) | Huazhong University of Science and Technology | 在Nakanishi2015和SSVEP Benchmark上，用5种解码器与7种去噪基线比较，作者报告信号保真度与解码准确率均有改善；伪迹来自实录，但污染是受控叠加的，不等同于自然污染验证。2026年接收，编入2027年1月第355卷 |
 | 15 | AREMamba | 2026 | 研究EEG伪迹抑制与情感计算的统一建模，归入面向情绪识别的去噪研究；当前仅依据题名与书目信息概括研究方向 | [AREMamba: Artifact-Robust Emotion Mamba for Unified EEG Denoising and Affective Computing](https://doi.org/10.1145/3767308.3836370) | ACM Multimedia 2026 | [同名仓库](https://github.com/PaperCode-ARE/AREMamba)（仅README，未见实现代码） | Beijing University of Technology + Anhui University | Wenjia Dong、Zhijian Gong、Xueyuan Xu、Fulin Wei、Li Zhuo；pp. 1644–1653。关注去噪与下游情绪识别的联系；完整摘要/全文尚未核实，训练目标、评测协议及性能增益待补充 |
 | 16 | 运动想象去噪评测（Kobayashi） | 2026 | 在统一条件下比较11种深度去噪器，并在BCI Competition IV 2a上改变眼电伪迹的空间分布和校准条件，检验去噪何时能改善运动想象分类 | [Spatial Separability, Calibration Mismatch, and the Bias of Synthetic Artifact Injection in EEG Denoising for Motor Imagery Classification](https://doi.org/10.1109/ACCESS.2026.3755135) | IEEE Access | 未核实 | Nihon University | 使用实测眼电空间分布且校准时已见同类污染时，未检出分类性能下降；用干净信号校准后遇到强污染时，去噪才显出收益。用人为设定的额区梯度注入伪迹会高估这一收益。解码不受损不代表信号已干净。 |
+| 17 | 癫痫检测去噪评测（Bao 等） | 2026 | 固定CHB-MIT上的EEGWaveNet检测流程，对比五种去噪配置与原始信号；用不依赖干净参考或训练分类器的特征探针，将变化拆分为类间距离与类内离散程度 | [Denoised but Not Improved: What EEG Denoising Does to a Downstream Task](https://arxiv.org/abs/2611.29256) | arXiv（预印本） | 未确认 | Griffith University | Xianglong Bao 等；2026-11-22。22名受试者的被试内留一记录评估中，五种去噪配置的癫痫发作类F1均低于不去噪基线；有收益的阳性对照主要降低了类内离散程度。结论限于该数据集和流程。 |
+| 18 | VMD + 噪声感知门控 | 2026 | 用VMD分解单通道EEG，MLP预测各模态重建权重，另一回归器估计眼电污染强度，由可调门控决定校正幅度；推理不需EOG参考通道 | [Single-channel EEG denoising with variational mode decomposition and a noise-aware gate](https://doi.org/10.1007/s11517-026-03717-7) | Medical & Biological Engineering & Computing | 未确认 | Auckland University of Technology + New Zealand College of Chiropractic + Aalborg University | Usman Qamar Shaikh 等；2026-11-30。门控降低干净输入失真，保留23个参考电极的显著ERP响应；在55人P300拼写数据上，一组门控设置的平均准确率从17.88%升至22.97%。外部基准的低信噪比条件下，小波法重建误差更低。 |
 
 相关基准：[TriX-EEG（见 1.7 EEG Benchmark）](#17-eeg-benchmark相关研究-eeg-benchmark-related-studies)在同一受控眼电污染实验中对比单通道与多通道运动想象解码，可作为检验去噪是否保留跨通道信息的参考。
 
