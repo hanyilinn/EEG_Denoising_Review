@@ -21,6 +21,10 @@ title: EEG Research Review
    - [EEG去噪数据集](#31-eeg去噪数据集-eeg-denoising-datasets)
    - [运动想象数据集](#32-运动想象数据集-motor-imagery-datasets)
    - [情绪识别数据集](#33-情绪识别数据集-emotion-recognition-datasets)
+   - [基础模型预训练语料](#34-基础模型预训练语料-pretraining-corpora)
+   - [临床脑电与疾病分类](#35-临床脑电与疾病分类-clinical-eeg-datasets)
+   - [睡眠分期](#36-睡眠分期-sleep-staging-datasets)
+   - [认知、警觉度与其他解码任务](#37-认知警觉度与其他解码任务-other-decoding-datasets)
 
 </nav>
 
@@ -397,11 +401,13 @@ title: EEG Research Review
 
 ## 三、数据集整理 (Datasets)
 
-该部分整理EEG去噪及相关任务中常用的数据集，后续可继续扩展到EEG基础模型预训练数据集、下游解码benchmark数据集和智能体评测数据集。
+按任务整理 EEG 去噪与解码数据，并标注基础模型中的**预训练**或**下游评测**用途。用途依据 [REVE](https://papers.neurips.cc/paper_files/paper/2025/file/20a917f77773ac0fa8bea2bdd6606b66-Paper-Conference.pdf)、[CodeBrain](https://arxiv.org/html/2506.09110)、[CSBrain](https://arxiv.org/html/2506.23075)、[LaBraM](https://arxiv.org/html/2405.18765) 和 [Uni-NTFM](https://arxiv.org/html/2509.24222) 的数据章节与附录。规模以原始发布为准，不等于各论文筛选后的样本数。
+
+做迁移评测前，请核对数据版本、受试者与记录是否同预训练语料重叠，再固定按受试者或会话划分的协议。聚合语料与其来源数据不能视为独立样本，也不能直接相加计数。
 
 ### 3.1 EEG去噪数据集 (EEG Denoising Datasets)
 
-> 共收录 **3** 条数据集
+> 共收录 **4** 条数据集
 
 #### 3.1.1 EEGdenoiseNet
 
@@ -436,9 +442,18 @@ title: EEG Research Review
 | 数据量 | 2760个运动片段 |
 | 预处理情况 | 重采样至256 Hz，切割为2秒片段 |
 
+#### 3.1.4 TUH EEG Artifact Corpus（TUAR）
+
+| 属性 | 内容 |
+|:---:|:---|
+| 数据集与获取 | [Temple University NEDC](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/)；需提交访问申请 |
+| 任务类型 | 临床头皮 EEG 的眼动、咀嚼、颤抖、电极类和肌电伪迹标注 |
+| 基础模型用法 | LaBraM：预训练来源之一 |
+| 备注 | TUEG 家族子库。适合自然伪迹检测与定位，但没有成对的干净 EEG，不能直接计算已知干净参考的重建误差。 |
+
 ### 3.2 运动想象数据集 (Motor Imagery Datasets)
 
-> 共收录 **2** 条数据集
+> 共收录 **5** 条数据集
 
 #### 3.2.1 BCI Competition IV 2a
 
@@ -449,7 +464,7 @@ title: EEG Research Review
 | 被试与通道 | 9名被试；22个EEG通道，另含3个EOG通道 |
 | 数据组织 | 每名被试包含训练与测试两个session，每个session 288个试次；采样率250 Hz |
 | 适用方向 | 运动想象BCI分类、跨被试泛化、预处理敏感性分析、任务导向EEG去噪/伪迹拒绝benchmark |
-| 备注 | 经典MI-BCI公开数据集，常用于验证去噪或预处理是否真正改善下游解码性能 |
+| 备注 | REVE、CSBrain、Uni-NTFM 用作下游评测；可验证去噪是否改善运动想象解码 |
 
 #### 3.2.2 OpenBMI
 
@@ -463,9 +478,17 @@ title: EEG Research Review
 | 适用方向 | 大样本MI-BCI解码、跨数据集迁移、domain adaptation、任务导向去噪benchmark |
 | 备注 | 适合与BCIC IV 2a共同构建运动想象benchmark，用于检查去噪模型是否提升真实下游任务表现 |
 
+#### 3.2.3 基础模型使用的其他运动想象数据
+
+| 数据集与来源 | 任务与规模 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [PhysioNet-MI（EEGMMIDB）](https://physionet.org/content/eegmmidb/1.0.0/) | 109人，64路 EEG，160 Hz；含静息、真实运动及运动想象，建四分类时须限定任务及标签映射 | LaBraM：预训练；REVE、CSBrain：运动想象评测 | PhysioNet 开放下载 |
+| [SHU-MI（Ma 等，2022）](https://doi.org/10.6084/m9.figshare.19228725.v1) | 25人，32路 EEG，250 Hz，5个会话；左右手抓握想象，适合跨会话评测 | CodeBrain、CSBrain：下游评测 | Figshare 开放下载；不是后续的 WBCIC-SHU |
+| [BCI Competition IV-1](https://www.bbci.de/competition/iv/desc_1.html) | 59路 EEG；连续运动想象，含空闲时段。竞赛发布含真实记录与人工生成数据，实验时须核对子集 | LaBraM、Uni-NTFM：预训练 | 竞赛官网开放下载；不同于 IV-2a |
+
 ### 3.3 情绪识别数据集 (Emotion Recognition Datasets)
 
-> 共收录 **2** 条数据集
+> 共收录 **5** 条数据集
 
 #### 3.3.1 SEED
 
@@ -476,7 +499,7 @@ title: EEG Research Review
 | 被试与通道 | 15名被试；62通道EEG |
 | 数据组织 | 每名被试多次实验session，使用电影片段诱发情绪状态 |
 | 适用方向 | 情绪识别、跨session/跨被试迁移、EEG表征学习、任务导向预处理与去噪评估 |
-| 备注 | 国内EEG情绪识别研究中使用频率很高，适合纳入通用EEG解码benchmark |
+| 备注 | LaBraM 将原版 SEED 用于预训练；Uni-NTFM 论文列为情绪评测（复现时核对其具体版本与标签定义）；访问需按 BCMI 协议申请 |
 
 #### 3.3.2 DEAP
 
@@ -489,5 +512,64 @@ title: EEG Research Review
 | 数据组织 | 每名被试观看40段1分钟音乐视频并给出情绪评分 |
 | 适用方向 | 情绪识别、跨被试泛化、多模态生理信号建模、通用EEG解码benchmark |
 | 备注 | 国际情绪EEG研究的经典数据集，可与SEED共同覆盖情绪识别下游任务 |
+
+#### 3.3.3 基础模型使用的其他情绪识别数据
+
+| 数据集与来源 | 任务与规模 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [FACED](https://doi.org/10.7303/syn50614194) | 123人，32路 EEG；28个视频片段诱发9类情绪，适合跨被试评测 | REVE、CodeBrain、CSBrain：下游评测 | Synapse 提供原始发布；[NEMAR](https://nemar.org/dataset/nm000112) 提供 BIDS 版 |
+| [SEED-IV](https://bcmi.sjtu.edu.cn/home/seed/seed-iv.html) | 62路 EEG 与眼动特征；高兴、悲伤、恐惧、中性四类 | LaBraM、Uni-NTFM：预训练 | 按上海交通大学 BCMI 的数据协议申请 |
+| [SEED-V](https://bcmi.sjtu.edu.cn/home/seed/seed-v.html) | 62路 EEG；高兴、悲伤、恐惧、厌恶、中性五类；注意不同发布文件与论文筛选的受试者范围 | Uni-NTFM：预训练；LaBraM、CodeBrain、CSBrain：下游评测 | 按上海交通大学 BCMI 的数据协议申请 |
+
+### 3.4 基础模型预训练语料 (Pretraining Corpora)
+
+> 共收录 **6** 条资源（含聚合语料入口）
+
+| 语料与来源 | 数据特点 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [TUEG（TUH EEG Corpus）](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | 临床常规头皮 EEG，官方 v2.0.2 列出26,846份记录；有多种导联配置 | CodeBrain、CSBrain、Uni-NTFM：预训练；LaBraM 使用 TUAR、TUEP、TUSZ、TUSL 等子库 | 向 Temple University NEDC 申请；获准后按说明下载 |
+| [REVE 预训练公开子集](https://huggingface.co/datasets/brain-bzh/reve-dataset) | 作者整理的可再分发 EEG 子集；数据卡约4.85 TB，非完整预训练集 | REVE：预训练；数据卡列有来源数据引用 | Hugging Face；复用时遵守各来源条款并引用原始数据 |
+| [HBN-EEG（OpenNeuro R1）](https://openneuro.org/datasets/ds005505) | Healthy Brain Network 的儿童及青少年 EEG，按批次发布，含静息和任务记录 | REVE：公开子集数据卡列出多个 HBN 批次 | 以各批次许可为准；[其他批次入口](https://neuromechanist.github.io/papers/) |
+| [REEG-BACA（ds005385）](https://openneuro.org/datasets/ds005385) | 608名成年人，64路静息 EEG；208人另有约五年随访，适合纵向与年龄表征研究 | Uni-NTFM：预训练 | OpenNeuro 开放下载 |
+| [CAUEEG](https://github.com/ipis-mjkim/caueeg-dataset) | 韩国中央大学医院的临床 EEG，含认知障碍等标签；19路 EEG | Uni-NTFM：预训练 | 研究用途，需申请并按发布方要求提供伦理审批 |
+| [WAY-EEG-GAL / Grasp-and-Lift](https://doi.org/10.6084/m9.figshare.988376) | 12人，32路 EEG；同步记录抓握抬举动作、EMG、运动学及力信号 | LaBraM：使用 Grasp and Lift EEG Challenge 数据预训练 | Figshare 提供原始资源；[竞赛整理版](https://www.kaggle.com/competitions/grasp-and-lift-eeg-detection/data)另有访问条款 |
+
+### 3.5 临床脑电与疾病分类 (Clinical EEG Datasets)
+
+> 共收录 **9** 条数据集
+
+| 数据集与来源 | 任务与数据特点 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [TUAB](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | 正常／异常 EEG 二分类 | REVE、CodeBrain、CSBrain、LaBraM、Uni-NTFM：下游评测 | TUH 子库，需申请 |
+| [TUEV](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | 六类事件：棘波或尖波、两类周期性癫痫样放电、眼动、伪迹、背景 | REVE、CodeBrain、CSBrain、LaBraM、Uni-NTFM：下游评测 | TUH 子库，需申请 |
+| [TUSL](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | 带慢波事件标注的临床 EEG | LaBraM：预训练；CSBrain、Uni-NTFM：下游评测 | TUH 子库，需申请 |
+| [TUSZ](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | 临床长程 EEG，含发作起止、通道和类型标注 | LaBraM：预训练 | TUH 子库，需申请 |
+| [CHB-MIT](https://physionet.org/content/chbmit/1.0.0/) | 难治性癫痫患儿长程头皮 EEG；含发作起止标注，256 Hz | CodeBrain、CSBrain：癫痫发作检测 | PhysioNet 开放下载 |
+| [Siena Scalp EEG](https://physionet.org/content/siena-scalp-eeg/1.0.0/) | 14名癫痫患者的视频头皮 EEG，512 Hz；含发作标注 | LaBraM、Uni-NTFM：预训练；CSBrain：癫痫发作检测 | PhysioNet 开放下载 |
+| [TDBRAIN](https://www.brainclinics.com/resources/tdbrain-dataset) | 逾1,200人，含静息 EEG 与临床信息；面向跨队列脑健康分析 | Uni-NTFM：下游二分类 | ORCID 登录，按数据使用协议获取 |
+| [ADFTD（ds004504）](https://openneuro.org/datasets/ds004504) | 闭眼静息、19路 EEG；原库88人（阿尔茨海默病36、额颞叶痴呆23、健康对照29），不可与论文筛选人数混用 | Uni-NTFM：三分类评测 | OpenNeuro 开放下载，含原始记录及处理衍生数据 |
+| [Mumtaz2016](https://doi.org/10.6084/m9.figshare.4244171.v2) | 重性抑郁障碍与健康对照的 EEG；复现时核对使用的任务文件和纳入人数 | REVE、CSBrain：抑郁分类 | Figshare 开放下载 |
+
+TUAB、TUEV、TUSL、TUSZ 和 TUAR 均在 TUEG 家族内。若用 TUEG 预训练，须按模型版本和记录清单核对重叠；仅比较数据集名称不能排除泄漏。
+
+### 3.6 睡眠分期 (Sleep Staging Datasets)
+
+> 共收录 **2** 条数据集
+
+| 数据集与来源 | 任务与规模 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [HMC Sleep Staging](https://physionet.org/content/hmc-sleep-staging/1.1/) | 原始发布151份整夜 PSG，v1.1 剔除3份有误记录；含4路 EEG，常用五阶段、30秒窗口 | REVE、CSBrain、Uni-NTFM：下游评测 | PhysioNet 开放下载 |
+| [ISRUC-Sleep](https://sleeptight.isr.uc.pt/) | 成人 PSG；S1 为100人，S2 为8人的重复记录，S3 为10名健康者；应显式记录所用子组 | REVE、CSBrain：下游评测；CodeBrain 分别报告 S1 与 S3 | 项目官网按子组获取 |
+
+### 3.7 认知、警觉度与其他解码任务 (Other Decoding Datasets)
+
+> 共收录 **4** 条数据集
+
+| 数据集与来源 | 任务与规模 | 基础模型用法 | 获取方式 |
+|:---|:---|:---|:---|
+| [EEGMAT（Mental Arithmetic）](https://physionet.org/content/eegmat/1.0.0/) | 36人，含静息与心算记录；任务条件可用作认知负荷代理，并非独立的临床压力标签 | REVE、CodeBrain、CSBrain、Uni-NTFM：心算相关下游评测 | PhysioNet 开放下载 |
+| [BCI Competition 2020 Track 3](https://brain.korea.ac.kr/bci2020/competition.php) | 15人，64路 EEG；五类想象词语或短句 | REVE、CodeBrain、CSBrain：想象语音分类 | 竞赛官方发布；[NEMAR](https://nemar.org/dataset/nm000113)有 BIDS 版 |
+| [SEED-VIG](https://bcmi.sjtu.edu.cn/home/seed/seed-vig.html) | 模拟驾驶中的 EEG 与额部 EOG，以眼睑闭合比例（PERCLOS）标注警觉度 | CSBrain：警觉度估计 | 按上海交通大学 BCMI 的数据协议申请 |
+| [MoBI 跑台步态 BCI](https://doi.org/10.6084/m9.figshare.c.3894013) | 8人；60路 EEG、4路 EOG 及同步下肢关节角度 | LaBraM：步态关节角度回归 | Figshare 开放下载 |
 
 ---
