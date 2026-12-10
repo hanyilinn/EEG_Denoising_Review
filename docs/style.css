@@ -117,6 +117,8 @@ button, summary { cursor: pointer; }
 .markdown-body table { width: 100%; border-spacing: 0; font-size: 14px; }
 .markdown-body table:not(.paper-table) { min-width: 280px; }
 .markdown-body table.wide-table { min-width: 820px; }
+.markdown-body table.journal-table { min-width: 900px; }
+.journal-table :is(th, td):nth-child(2) { width: 30%; min-width: 17rem; }
 .markdown-body :is(th, td) { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .markdown-body th { background: var(--soft); text-align: left; font-weight: 650; white-space: nowrap; }
 .markdown-body th button { display: inline-flex; align-items: center; gap: .4em; padding: 0; border: 0; color: inherit; background: transparent; font-weight: inherit; }
