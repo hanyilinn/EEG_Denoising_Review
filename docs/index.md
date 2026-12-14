@@ -205,13 +205,15 @@ title: EEG Research Review
 
 相关基准：[TriX-EEG（见 1.7 EEG Benchmark）](#17-eeg-benchmark相关研究-eeg-benchmark-related-studies)在同一受控眼电污染实验中对比单通道与多通道运动想象解码，可作为检验去噪是否保留跨通道信息的参考。
 
+另见[缺失通道恢复评测（见 1.7 EEG Benchmark）](#17-eeg-benchmark相关研究-eeg-benchmark-related-studies)：区分波形恢复、预测保持和分类正确率，为任务导向信号恢复提供参考；该研究不是伪迹去除方法。
+
 ---
 
 ### 1.5 EEG基础模型相关研究 (EEG Foundation Model Studies)
 
 #### 1.5.1 核心基础模型论文
 
-> 共收录 **23** 条记录
+> 共收录 **24** 条记录
 
 涵盖通用EEG表征、生成式信号恢复及包含EEG的多模态睡眠模型。SleepFM两篇不是纯EEG模型；ZUNA两篇侧重信号恢复，不应只用分类准确率与表征模型横向比较。表格按“发表时间”列升序排列，预印本与正式版本的关系在备注中说明。
 
@@ -240,10 +242,11 @@ title: EEG Research Review
 | 21 | ZUNA1.1 | 2026 | 在ZUNA基础上扩展变长EEG与任意时间—通道缺失模式的重建，支持最长30秒信号及灵活电极布局，用于去噪、通道补全和超分辨率 | [ZUNA1.1: A more flexible EEG foundation model for Denoising and Super-resolution](https://arxiv.org/abs/2607.27308) | arXiv（预印本） | [是](https://huggingface.co/Zyphra/ZUNA1.1) | Zyphra | 与原版ZUNA独立成条；同一论文已在深度学习EEG去噪方法表收录，此处从基础模型角度归档，不计作新增发现 |
 | 22 | EEG-PRIME | 2026 | 两阶段EEG基础模型：先进行带频谱增强的掩码重建预训练，再用任务语义、数据集嵌入和被试不变约束调制Q-Former，将EEG表征与文本类别原型匹配，实现跨数据集多任务解码 | [EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding](https://arxiv.org/abs/2608.13072) | arXiv（预印本） | 未确认 | Nanyang Technological University + Southeast University | 2026-08-13预印本；在运动想象、情绪、ADHD、隐性语音及认知负荷等16个数据集上评估，并在额外2个留出数据集上测试零样本迁移；零样本结果主要支持运动想象，不能外推为所有任务均有效；论文提供的代码入口核验时返回404，代码与权重公开状态待确认 |
 | 23 | BrainPro | 2026 | 将异构电极布局映射到统一通道—脑区模板，检索通道级与脑区级空间滤波器；用实验范式线索调节共享与过程相关分支，并引导分脑区加权掩码重建 | [BrainPro: Process-conditioned Pretraining with Topographic Retrieval for Large EEG Models](https://arxiv.org/abs/2509.22050v4) | NeurIPS 2026（已接收） | [训练代码](https://github.com/yi-ding-cs/BrainPro) · [BrainPro-base权重](https://huggingface.co/dycs/BrainPro-V1) | Nanyang Technological University + Shanghai Jiao Tong University + BIFOLD + Southeast University | 2025-09-26首版，2026-11-19更新v4；在9个公开BCI基准上评估，包含运动想象、情绪识别等，并用电极缺失和消融实验检验空间对齐与过程条件预训练的作用 |
+| 24 | Universal Brain Model（UBM） | 2026 | 用设备专用输入层接收EEG、MEG、颅内EEG、fMRI和fNIRS，再交给共享Transformer；通过掩码脑信号重建与文本、语音、图像等刺激特征预测，学习跨记录模态的可迁移表征 | [Universal Brain Model: A unified architecture to scale with human brain activity](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf) | 技术报告（2026） | [代码（MIT）](https://github.com/facebookresearch/universal-brain) · [部分权重（CC BY-NC 4.0）](https://huggingface.co/facebook/universal-brain-base) | Meta FAIR + collaborating institutions | Hubert Banville、Jean-Rémi King 等；项目于2026-12-09公开。论文报告约11.3万小时预训练，在涵盖74项任务、60个模型的NeuralBench上评估；Large版本在各记录模态上总体领先是作者报告的结果，仍需独立验证。公开v0.1检查点仅使用部分预训练研究，Large版本尚未发布；EEG与iEEG共同训练不等于已证明二者表征可直接互换；权重限非商业用途，不用于临床诊断 |
 
 #### 1.5.2 基础模型评测与适配研究
 
-> 共收录 **7** 条记录
+> 共收录 **8** 条记录
 
 | 序号 | 名称 | 发表时间 | 主要思路 | 文章名称 | 发表期刊 | 开源 | 作者单位 | 备注 |
 |:---:|:---:|:---:|:---|:---|:---:|:---:|:---|:---|
@@ -254,6 +257,7 @@ title: EEG Research Review
 | 5 | Representation Audit | 2026 | 用layer-wise probing、LEACE式子空间擦除和透明分类器分析CSBrain、CBraMod、LaBraM学到了什么、用了什么，以及可被传统EEG特征解释多少... | [What Do EEG Foundation Models Capture from Human Brain Signals?](https://arxiv.org/abs/2605.11410) | arXiv（预印本） | - | - | 解释性和可信性导向，适合与基础模型性能表配套阅读 |
 | 6 | ST-EEGFormer / Worth It Benchmark | 2026 | 在六种评估协议下系统比较EEG基础模型、紧凑神经网络与传统非神经解码器；同时提出在超过800万EEG片段上以掩码自编码预训练的ViT基线ST-EEGFormer | [Are EEG Foundation Models Worth It? Comparative Evaluation with Traditional Decoders in Diverse BCI Tasks](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f0f39b7686634fc81ca0112566b2c05f-Abstract-Conference.html) | ICLR 2026 | [代码与模型](https://github.com/LiuyinYang1101/STEEGFormer) | KU Leuven + Shanghai Advanced Research Institute, Chinese Academy of Sciences | 模型名并非论文标题；数据充足时微调基础模型更有优势，少样本时未必胜过紧凑网络或经典解码器，线性探针收益也不稳定；适合作为公平benchmark和预训练收益边界的依据 |
 | 7 | EEG-HealthLLM | 2026 | 用任务专用EEG适配器保留各任务的时空特征，在语言模型侧共享LoRA，统一处理不同信号配置下的EEG健康评估任务 | [EEG-HealthLLM: Hierarchical Adaptation of Large Language Models for Unified Heterogeneous EEG Health Assessment](https://arxiv.org/abs/2611.01652) | arXiv（预印本） | [代码与划分](https://github.com/Marui-88/EEG-HealthLLM) | Lanzhou University + Shenzhen University + Sun Yat-sen University + Hefei University of Technology + Huawei + National University of Singapore | 2026-11-01预印本；EEG-HealthBench整合5项现有数据资源，以独立被试划分评估癫痫发作、重度抑郁、焦虑风险、抑郁症状风险及情绪状态。较各任务独立LoRA，平均平衡准确率从67.70%升至69.58%，语言侧适配器总规模减少80% |
+| 8 | EEG-ness / η | 2026 | 在冻结的EEG预训练编码器上计算ABX判别指标η：比较同一患者同一状态的两个窗口与受控改变背景状态、癫痫样放电或放电位置的第三个窗口；用随机初始化同架构对照区分预训练的实际贡献 | [How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns](https://arxiv.org/abs/2612.16910) | arXiv（预印本） | [评测代码（MIT）](https://github.com/jeetblahiri/eeg-ness-eta) | Indian Institute of Technology Mandi + Mannas | Jeet Bandhu Lahiri、Siddharth Panwar；2026-12-10预印本。评测15个开源基础模型，14个可运行模型中11个因预训练提高η，收益几乎都来自背景状态；在留出患者及外部数据上检验指标。标准嵌入普遍对放电位置不敏感，主要涉及跨通道平均造成的信息丢失，不能据此断言底层模型完全未学到位置；η也未预测跨被试最近邻准确率，不应替代下游任务评测。使用VEPISET、EEGMMIDB、LEMON、TUSZ等数据，各遵循原始许可 |
 
 ---
 
@@ -275,7 +279,7 @@ title: EEG Research Review
 
 ### 1.7 EEG Benchmark相关研究 (EEG Benchmark Related Studies)
 
-> 共收录 **5** 条记录
+> 共收录 **6** 条记录
 
 | 序号 | 名称 | 发表时间 | 主要思路 | 文章名称 | 发表期刊 | 开源 | 作者单位 | 备注 |
 |:---:|:---:|:---:|:---|:---|:---:|:---:|:---|:---|
@@ -284,6 +288,7 @@ title: EEG Research Review
 | 3 | BrainBench | 2026 | 构建面向LLM的综合EEG理解benchmark，评估大语言模型对EEG知识、信号分析、任务理解、临床/BCI场景推理等问题的回答能力... | [BrainBench: Benchmarking Large Language Models for Comprehensive EEG Understanding](https://arxiv.org/abs/2608.04156) | arXiv（预印本） | - | - | 与EEG Agent和EEG基础模型方向关系紧密；适合作为评估LLM/agent是否具备EEG领域知识和分析能力的benchmark |
 | 4 | GCN Harmonization | 2026 | 针对不同MI-BCI数据集电极布局不一致导致的跨数据集迁移困难，提出基于GCN的信号级空间harmonization框架，将异构EEG映射到统一物理电极montage，并用EEGNet、FBCNet、ADFCNN等下游分类器验证... | [Graph convolutional network-based harmonization of EEG for cross-dataset transfer in motor imagery in BCI](https://iopscience.iop.org/article/10.1088/1741-2552/ae9344) | Journal of Neural Engineering | - | Singapore Institute of Technology | 适合作为跨数据集MI-BCI benchmark/数据标准化方向参考；强调在信号层解决电极布局不兼容，并报告harmonized EEG可改善跨数据集迁移和目标域微调表现 |
 | 5 | TriX-EEG | 2026 | 从信号保真度、伪迹去除忠实度、解释可靠性三个层面评估去噪器；区分残留伪迹与误删神经信号，并用下游解码验证指标的实际意义 | [Beyond Reconstruction: A Unified Framework for Trustworthy and Explainable EEG Artifact Removal Evaluation](https://arxiv.org/abs/2611.21781) | arXiv（预印本） | [评测代码](https://github.com/Analytics-Everywhere-Lab/TriX-EEG) | University of New Brunswick + Austrian Institute of Technology + DFKI + FPT University + Singapore Institute of Technology | 在眼电、肌电及运动伪迹基准上评估9种去噪器；BCI Competition IV 2a受控眼电污染实验中，部分方法改善单通道运动想象解码，但逐通道处理22通道后，没有方法提高FBCSP的平均macro-F1。完整评测依赖干净参考和已知伪迹；另见[去噪与下游任务](#14-eeg去噪结合下游任务的研究-eeg-denoising-with-downstream-tasks) |
+| 6 | Missing-Channel Recovery Benchmark | 2026 | 固定已校准的黎曼切空间分类器，比较球面样条插值、两种生成模型、SAITS及预训练ZUNA1.1的缺失通道恢复；分开评估波形误差、协方差几何、预测变化率与解码准确率 | [Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces](https://arxiv.org/abs/2612.12584) | arXiv（预印本） | [代码与检查点入口（MIT）](https://github.com/jiwoonl/eeg-reconstruction-benchmark) | Kwangwoon University + University of Illinois Urbana-Champaign | Jiwoon Lee、Youngshin Kang、Junghwan Lee、Syed Bahauddin Alam、Cheolsoo Park；2026-12-08预印本。在BCI Competition IV 2a的9人和PhysioNet的30人上设置两档通道缺失。按MAE而非预测变化率选方法，在四种留出条件中的三种增加预测变化7.0–7.9个百分点，在重度PhysioNet缺失条件反而减少6.9个百分点；没有一种选型标准跨条件稳定占优。重建得像不等于保留原解码器判断，预测保持也不等于分类正确；属于通道恢复评测，不是伪迹去除算法。公开复现代码、结果表与训练模型入口；原始数据按各数据集许可获取 |
 
 ---
 
@@ -572,3 +577,4 @@ TUAB、TUEV、TUSL、TUSZ 和 TUAR 均在 TUEG 家族内。若用 TUEG 预训练
 | [MoBI 跑台步态 BCI](https://doi.org/10.6084/m9.figshare.c.3894013) | 8人；60路 EEG、4路 EOG 及同步下肢关节角度 | LaBraM：步态关节角度回归 | Figshare 开放下载 |
 
 ---
+
